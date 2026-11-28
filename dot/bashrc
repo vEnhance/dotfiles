@@ -36,7 +36,10 @@ alias python='python3'
 alias trash='gio trash'
 alias sudo='sudo ' # allows my aliases to get into sudo in bash
 
-export PYTHONPATH="$PYTHONPATH:$HOME/dotfiles/py-scripts"
+case ":$PYTHONPATH:" in
+  *":$HOME/dotfiles/py-scripts:"*) ;;
+  *) export PYTHONPATH="${PYTHONPATH:+$PYTHONPATH:}$HOME/dotfiles/py-scripts" ;;
+esac
 export PATH=$HOME/.local/bin:$PATH
 
 # Uses the locate utility to find a certain file

@@ -42,7 +42,8 @@ if test -f /usr/bin/zathura
     export PDFVIEWER='zathura'
 end
 # path exports
-export PYTHONPATH="$PYTHONPATH:$HOME/dotfiles/py-scripts/"
+contains -- $HOME/dotfiles/py-scripts $PYTHONPATH
+or set -gx --path PYTHONPATH $PYTHONPATH $HOME/dotfiles/py-scripts
 export PATH="$PATH:$HOME/dotfiles/bin/"
 export HATCH_USE_ENV=1
 export RUMDL_CACHE_DIR="$HOME/.cache/rumdl-cache/"
