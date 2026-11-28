@@ -155,28 +155,18 @@
   ]
 }
 
-/*
-  HACK: thm-rules numbers every block equation (to place #qedhere and #tag).
-  We need to hack it with a separate boxed-numbering, so that #qedhere doesn't invade the box;
-  this _also_ increments the equation counter, which #evan fixes later.
-  Also, we have to recompute the dimensions properly, ignoring the gutter from thm-rules.
-  We hack this by simulating a non-block equation for the box measurement
-*/
-#let boxed-numbering = _ => none
-#let boxed(x) = context if target() == "html" {
-  html.elem("mrow", attrs: (class: "boxed"), x)
-} else { rect(stroke: rgb("#003300") + 1.5pt,
-  fill: rgb("#eeffee"),
-  inset: 5pt, box(
-    width: measure({
-      show math.equation.where(block: true): eq => math.equation(block: false, math.display(eq.body))
-      x
-    }).width,
-    text(fill: rgb("#000000"), {
-      set math.equation(numbering: boxed-numbering)
-      x
-    }),
-  ))
+#let boxed(x) = {
+  if type(x) == content and x.func() == math.equation {
+    // block equations would screw up numbering in conjunction with ctheorems
+    // so we do the same trick LaTeX does of inline with displaystyle
+    x = math.equation(block: false, math.display(x.body))
+  }
+  context if target() == "html" {
+    html.elem("mrow", attrs: (class: "boxed"), x)
+  } else {
+    box(stroke: rgb("#003300") + 1.5pt, fill: rgb("#eeffee"), inset: 4pt,
+      text(fill: black, top-edge: "bounds", bottom-edge: "bounds", x))
+  }
 }
 
 // Some shorthands
@@ -329,8 +319,7 @@
     HACK: thm-rules numbers every block equation (to place #qedhere and #tag).
     We thus need to undo the change to math.equation to compensate.
   */
-  show math.equation.where(numbering: none, block: true)
-    .or(math.equation.where(numbering: boxed-numbering, block: true)): eq => {
+  show math.equation.where(numbering: none, block: true): eq => {
     eq
     counter(math.equation).update(v => v - 1)
   }
