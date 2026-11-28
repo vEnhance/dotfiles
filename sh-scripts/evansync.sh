@@ -2,6 +2,11 @@
 
 set -u
 
+# turn off commit signatures for automated commits, in case GPG key locked
+export GIT_CONFIG_COUNT=1
+export GIT_CONFIG_KEY_0=commit.gpgsign
+export GIT_CONFIG_VALUE_0=false
+
 # Snapshot the dijo/pyjo habit data at most once a day.
 # This is local-only, so it runs before the Internet check.
 if [ "$(hostname)" = "$(cat ~/secrets/active-host)" ] && [ "$(whoami)" = "evan" ]; then
