@@ -1,6 +1,8 @@
 #import "@preview/gentle-clues:1.2.0": *
 #import "@preview/ctheorems:2.0.0": *
 
+#let qedhere = context if target() == "html" { none } else { metadata("thm-qedhere") }
+
 #let fonts = (
   text: ("Libertinus Serif", "Noto Serif CJK TC", "Noto Color Emoji"),
   sans: ("Noto Sans", "Noto Sans CJK TC", "Noto Color Emoji"),
@@ -35,69 +37,74 @@
 }
 #let pageref(label) = context {
   let loc = locate(label)
+  if target() == "html" { return link(loc)[an earlier page] }
   let nums = counter(page).at(loc)
   link(loc, "page " + numbering(loc.page-numbering(), ..nums))
 }
 
-// Define clue environments
-#let definition(..args) = clue(
-  accent-color: _get-accent-color-for("abstract"),
-  icon: _get-icon-for("abstract"),
-  title: "Definition",
-  ..args
-)
-#let problem(..args) = clue(
-  accent-color: _get-accent-color-for("experiment"),
-  icon: _get-icon-for("experiment"),
-  title: "Problem",
-  ..args
-)
-#let exercise(..args) = clue(
-  accent-color: _get-accent-color-for("experiment"),
-  icon: _get-icon-for("experiment"),
-  title: "Exercise",
-  ..args
-)
-#let sample(..args) = clue(
-  accent-color: _get-accent-color-for("success"),
-  icon: _get-icon-for("experiment"),
-  title: "Sample Question",
-  ..args
-)
-#let solution(..args) = clue(
-  accent-color: _get-accent-color-for("conclusion"),
-  icon: _get-icon-for("conclusion"),
-  title: "Solution",
-  ..args
-)
-#let remark(..args) = clue(
-  accent-color: _get-accent-color-for("info"),
-  icon: _get-icon-for("info"),
-  title: "Remark",
-  ..args
-)
-#let recipe(..args) = clue(
-  accent-color: _get-accent-color-for("task"),
-  icon: _get-icon-for("task"),
-  title: "Recipe",
-  ..args
-)
-#let typesig(..args) = clue(
-  accent-color: _get-accent-color-for("code"),
-  icon: _get-icon-for("code"),
-  title: "Type signature",
-  ..args
-)
-#let digression(..args) = clue(
-  accent-color: rgb("#bbbbbb"),
-  icon: _get-icon-for("quote"),
-  title: "Digression",
-  ..args
-)
+#let _mkclue(kind, title: auto, theme: auto, accent: auto) = {
+  let theme = if theme == auto { kind } else { theme }
+  let accent = if accent == auto { _get-accent-color-for(theme) } else { accent }
+  let icon = _get-icon-for(theme)
+  (..args) => context {
+    let title = if title == auto { _get-title-for(kind) } else { title }
+    if target() == "html" {
+      // In HTML export, gentle-clues' grid-based layout is dropped, so emit classed divs instead.
+      let title = args.named().at("title", default: title)
+      html.elem("div", attrs: (class: "clue clue-" + kind), {
+        if title != none { html.elem("div", attrs: (class: "clue-title"), title) }
+        html.elem("div", attrs: (class: "clue-body"), args.pos().last())
+      })
+    } else {
+      clue(accent-color: accent, icon: icon, title: title, ..args)
+    }
+  }
+}
+
+#let definition = _mkclue("definition", title: "Definition", theme: "abstract")
+#let problem    = _mkclue("problem", title: "Problem", theme: "experiment")
+#let exercise   = _mkclue("exercise", title: "Exercise", theme: "experiment")
+#let sample     = _mkclue("sample", title: "Sample Question", theme: "experiment", accent: _get-accent-color-for("success"))
+#let solution   = _mkclue("solution", title: "Solution", theme: "conclusion")
+#let remark     = _mkclue("remark", title: "Remark", theme: "info")
+#let recipe     = _mkclue("recipe", title: "Recipe", theme: "task")
+#let typesig    = _mkclue("typesig", title: "Type signature", theme: "code")
+#let digression = _mkclue("digression", title: "Digression", theme: "quote", accent: rgb("#bbbbbb"))
+// Redefine all the builtin clues so they also work in HTML, except edge case #task
+#let abstract   = _mkclue("abstract")
+#let code       = _mkclue("code")
+#let conclusion = _mkclue("conclusion")
+#let danger     = _mkclue("danger")
+#let error      = _mkclue("error")
+#let example    = _mkclue("example")
+#let experiment = _mkclue("experiment")
+#let goal       = _mkclue("goal")
+#let idea       = _mkclue("idea")
+#let info       = _mkclue("info")
+#let memo       = _mkclue("memo")
+#let notify     = _mkclue("notify")
+#let question   = _mkclue("question")
+#let success    = _mkclue("success")
+#let tip        = _mkclue("tip")
+#let warning    = _mkclue("warning")
 
 // Theorem environments
 #let thm-args = (counter: "thm", base-level: 1, inset: 0.9em, above: 0.6em, below: 0.6em)
-#let thm-sty = thm.with(..thm-args, body-fmt: x => x)
+// In HTML, the colored block is dropped, so emit a classed div that CSS can style.
+#let _thm-fmt-auto(thm) = context if target() == "html" {
+  let title = thm.supplement
+  if thm.number != none { title += [ #thm.number] }
+  let title-fmt = thm.args.at("title-fmt", default: strong)
+  let kind = if type(thm.supplement) == str { lower(thm.supplement) } else { "env" }
+  html.elem("div", attrs: (class: "thm thm-" + kind), {
+    title-fmt(title)
+    if thm.name != none [ (#thm.name)]
+    strong[.]
+    [ ]
+    thm.body
+  })
+} else { thm-fmt-block(thm) }
+#let thm-sty = thm.with(..thm-args, body-fmt: x => x, fmt: _thm-fmt-auto)
 
 #let thm       = thm-sty.with(supplement: "Theorem", fill: rgb("#eeeeff"))
 #let lem       = thm-sty.with(supplement: "Lemma", fill: rgb("#eeeeff"))
@@ -134,7 +141,12 @@
   }
 }
 
-#let epigraph(quote_text, attribution: none) = {
+#let epigraph(quote_text, attribution: none) = context if target() == "html" {
+  html.elem("blockquote", attrs: (class: "epigraph"), {
+    html.elem("div", emph(quote_text))
+    if attribution != none { html.elem("footer")[--- #attribution] }
+  })
+} else {
   set text(size: 10pt)
   pad(left: 35%)[
     #emph(quote_text)
@@ -151,7 +163,9 @@
   We hack this by simulating a non-block equation for the box measurement
 */
 #let boxed-numbering = _ => none
-#let boxed(x) = context rect(stroke: rgb("#003300") + 1.5pt,
+#let boxed(x) = context if target() == "html" {
+  html.elem("mrow", attrs: (class: "boxed"), x)
+} else { rect(stroke: rgb("#003300") + 1.5pt,
   fill: rgb("#eeffee"),
   inset: 5pt, box(
     width: measure({
@@ -163,6 +177,7 @@
       x
     }),
   ))
+}
 
 // Some shorthands
 #let pm = sym.plus.minus
@@ -268,6 +283,43 @@
     fallback: false,
   )
 
+  // https://github.com/typst/typst/issues/5512
+  // Right now HTML export not only drops layout containers but even the contents.
+  // That's really bad. Keep the contents and let CSS handle style.
+  let keep-contents(it) = context {
+    // (`it` can be a bare symbol here, e.g. the QED $square$ matching `square`.)
+    if target() != "html" or type(it) != content { return it }
+    if it.func() == stack {
+      html.elem("div", attrs: (class: "stack"), it.children.filter(c => type(c) == content).join())
+    } else if it.func() == grid {
+      let cells(cs) = cs.map(c => {
+        if c.func() == grid.cell { c.body }
+        else if c.func() in (grid.header, grid.footer) { cells(c.children) }
+        else if c.func() in (grid.hline, grid.vline) { none }
+        else { c }
+      }).join()
+      html.elem("div", attrs: (class: "grid"), cells(it.children))
+    } else if it.has("body") {
+      it.body
+    } else {
+      it
+    }
+  }
+  show: body => (align, pad, rect, square, ellipse, circle, place, move, scale, rotate, skew, columns, stack, grid)
+    .fold(body, (acc, elem) => { show elem: keep-contents; acc })
+
+  // HTML export doesn't show equation numbers; add them so "Equation 7" refs make sense.
+  // (Only string patterns are real numbering: ctheorems/boxed use functions as markers.)
+  show math.equation.where(block: true): it => context if target() == "html" and type(it.numbering) == str {
+    html.elem("div", attrs: (class: "numbered-eqn"), {
+      it
+      html.elem("span", attrs: (class: "eqn-num"), numbering(it.numbering, ..counter(math.equation).get()))
+    })
+  } else { it }
+
+  // MathML export drops overline; an overline accent is the closest equivalent.
+  show math.overline: it => context if target() == "html" { math.accent(it.body, "‾") } else { it }
+
   // For bold elements, use sans font
   show strong: set text(font:fonts.sans, size: 0.9em)
 
@@ -299,7 +351,16 @@
 
   // Section headers
   set heading(numbering: "1.1")
-  show heading: it => {
+  show heading: it => context if target() == "html" {
+    let is-part = it.level == 1 and it.numbering == none and it.outlined
+    let is-chap = report-style and it.level == 1
+    let prefix = if it.numbering != none {
+      (if is-chap { "Chapter " } else { "§" }) + counter(heading).display() + (if is-chap { ". " } else { " " })
+    }
+    html.elem("h" + str(calc.min(it.level + 1, 6)),
+      attrs: if is-part { (class: "part") } else { (:) },
+      [#prefix#it.body])
+  } else {
     block([
       #if (it.numbering != none) [
         #text(fill:colors.headers,
@@ -325,7 +386,8 @@
     )
     it
   }
-  show ref: it => {
+  // (In HTML, refs are already links; nesting <a> tags is invalid.)
+  show ref: it => context if target() == "html" { it } else {
     link(it.target, it)
   }
 
@@ -335,7 +397,15 @@
   )
 
   // Title page, if maketitle is true
-  if maketitle {
+  if maketitle { context if target() == "html" {
+    html.elem("header", attrs: (class: "titleblock"), {
+      html.elem("h1", title)
+      if subtitle != none { html.elem("p", attrs: (class: "subtitle"), subtitle) }
+      if author != none { html.elem("p", attrs: (class: "author"), author) }
+      if type(date) == datetime { html.elem("p", attrs: (class: "date"), date.display("[day] [month repr:long] [year]")) }
+      else if date != none { html.elem("p", attrs: (class: "date"), date) }
+    })
+  } else {
     v(2.5em)
     set align(center)
     set block(spacing: 2em)
@@ -353,6 +423,6 @@
       block(text(size:1.2em, date))
     }
     v(1.5em)
-  }
+  }}
   body
 }
