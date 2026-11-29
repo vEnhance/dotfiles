@@ -30,7 +30,7 @@ except locale.Error:
 
 
 def header(title: str) -> str:
-    return f"${{font7}}${{color1}}[ {title} ] ${{voffset 2}}${{hr 2}}${{font3}}"
+    return f"${{font5}}${{color1}}[ {title} ] ${{voffset 2}}${{hr 2}}${{font3}}"
 
 
 def section(title: str, lines: list[str], colors: tuple[int, ...]) -> list[str]:
