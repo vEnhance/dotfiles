@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-# Prints the [ Active ], [ Today ], and [ Future ] sections of
+# Prints the [ 진행 중 ], [ 오늘 ], and [ 예정 ] sections of
 # summary-bar.conf, reading the agenda cached by sh-scripts/get-cal.sh.
 
 import datetime
@@ -10,7 +10,7 @@ from pathlib import Path
 
 AGENDA_JSON = Path("~/.cache/agenda.json").expanduser()
 
-# how early an upcoming event starts showing up under [ Active ]
+# how early an upcoming event starts showing up under [ 진행 중 ]
 LEAD = datetime.timedelta(minutes=15)
 
 # per-line colors; their length also caps how many lines each section shows
@@ -30,7 +30,7 @@ except locale.Error:
 
 
 def header(title: str) -> str:
-    return f"${{font1}}${{color1}}[ {title} ] ${{voffset 2}}${{hr 2}}${{font3}}"
+    return f"${{font7}}${{color1}}[ {title} ] ${{voffset 2}}${{hr 2}}${{font3}}"
 
 
 def section(title: str, lines: list[str], colors: tuple[int, ...]) -> list[str]:
@@ -106,7 +106,7 @@ for data in load_events():
                 f" {progress(start, end)}".rstrip()
             )
             active_lines.append(f"${{color9}}   {summary}")
-            continue  # no need to repeat it under [ Today ] as well
+            continue  # no need to repeat it under [ 오늘 ] as well
 
     if start_date == today:
         if all_day:
@@ -121,13 +121,13 @@ for data in load_events():
 out: list[str] = []
 
 if active_lines:
-    out.append(header("Active"))
+    out.append(header("진행 중"))
     out += [ACTIVE_FONT + line for line in active_lines]
     out.append("${voffset 5}")
 
-out += section("Today", today_lines, TODAY_COLORS)
+out += section("오늘", today_lines, TODAY_COLORS)
 out.append("${voffset 5}")
 
-out += section("Future", future_lines, FUTURE_COLORS)
+out += section("예정", future_lines, FUTURE_COLORS)
 
 print("\n".join(out))

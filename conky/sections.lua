@@ -17,13 +17,13 @@ ${color6}${top name 5} ${goto 150}${top cpu 5}%${goto 220}${top mem_res 5}${goto
 ]]
 
 sections.gpu = [[
-${voffset 8}${font5}${color1}[ GPU ] ${voffset 2}${hr 2}${voffset 0}$color
+${voffset 8}${font5}${color1}[ 그래픽 ] ${voffset 2}${hr 2}${voffset 0}$color
 ${voffset 3}${font Exo 2:size=16}${execpi 3 ~/dotfiles/conky/gpu-load.sh}
 ]]
 
 -- used/total memory with gauge and bar
 sections.memory = [[
-${voffset 5}${font5}${color1}[ Memory ] ${voffset 2}${hr 2}${voffset 10}$color
+${voffset 5}${font5}${color1}[ 메모리 ] ${voffset 2}${hr 2}${voffset 10}$color
 ${goto 100}${color DAC0DE}${voffset -8}${font Exo 2:bold:size=20}${mem}${color3}${goto 230}${voffset 4}${memgauge 19,40} ${color DAC0DE}${voffset -4}${font Exo 2:bold:size=14}$memperc%
 ${goto 111}${color2}${font Exo 2:bold:size=14} / ${memmax}$font${alignr}${membar 12,105}
 ]]
