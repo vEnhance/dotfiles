@@ -178,6 +178,7 @@
 #let url(s) = { link(s, text(font:fonts.mono, s)) }
 #let pmod(x) = $space (mod #x)$
 #let bf(x) = $bold(upright(#x))$
+#let Lam = $inline(scripts(and.big))$
 #let rank = math.op("rank")
 
 // Ersatz part command (similar to Koma-Script part in scrartcl)
