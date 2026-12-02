@@ -8,7 +8,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
 
-from .utils import ansi
+from toddle.utils import ansi
 
 TEMPLATES_DIR = Path(__file__).parent / "templates"
 

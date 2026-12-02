@@ -135,9 +135,11 @@ def compose(text: str, line: str, *, wrapped: bool) -> tuple[str, str]:
     sep = " " if line and not text.startswith("\n") else ""
     insert = sep + text
     if wrapped:
-        wrapped = wrap(line + insert)
+        rewrapped = wrap(line + insert)
         # mango may rewrap the part that's already in; then start a fresh line
-        insert = wrapped[len(line) :] if wrapped.startswith(line) else "\n" + wrap(text)
+        insert = (
+            rewrapped[len(line) :] if rewrapped.startswith(line) else "\n" + wrap(text)
+        )
     return insert, (line + insert).rpartition("\n")[2]
 
 
@@ -630,6 +632,7 @@ def send() -> int:
     else:
         with locked():
             flush(short_too=True)
+        return 0
 
 
 def hook() -> int:

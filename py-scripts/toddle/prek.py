@@ -4,7 +4,7 @@ import re
 import sys
 from pathlib import Path
 
-from .utils import ansi
+from toddle.utils import ansi
 
 DOTFILES_ROOT = Path(__file__).parent.parent.parent
 SKELETON = DOTFILES_ROOT / "prek.toml"

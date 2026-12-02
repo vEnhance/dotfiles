@@ -13,7 +13,7 @@ import re
 
 import von.api
 from von.model import VonCache, VonIndex
-from von.view import printEntry
+from von.view import Display, printEntry
 
 # Color names {{{
 _TERM_COLOR = {}
@@ -186,4 +186,4 @@ else:
             and "unowned" not in entry.tags
             and not entry.secret
         ):
-            printEntry(entry)
+            printEntry(entry, Display())
