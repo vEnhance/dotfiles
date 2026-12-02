@@ -13,6 +13,7 @@ command -v conky && ~/dotfiles/conky/run-conky.sh
 
 if [ "$(whoami)" = "evan" ]; then
   systemctl --user start evansync.timer # idfk why systemctl enable doesn't work w/e
+  ~/dotfiles/py-scripts/psyren.py &
   command -v dropbox-cli && dropbox-cli start
   command -v redshift-gtk && ~/dotfiles/sh-scripts/redshift.sh
   command -v signal-desktop && signal-desktop --start-in-tray --use-tray-icon &

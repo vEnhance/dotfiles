@@ -345,6 +345,7 @@ exec_always --no-startup-id exec $HOME/dotfiles/config/i3/i3_workspace_names_dae
 # Misc commands {{{
 bindsym $mod+Return exec i3-sensible-terminal
 bindsym $mod+semicolon exec $HOME/dotfiles/sh-scripts/tw-rofi.sh
+bindsym $mod+slash exec --no-startup-id $HOME/dotfiles/py-scripts/psyren.py ack
 bindsym $mod+space exec --no-startup-id rofi -modi drun#run -show drun -show-icons
 bindsym $mod+w exec --no-startup-id rofi -modi window -show window
 bindsym $mod+braceleft exec --no-startup-id dunstctl history-pop

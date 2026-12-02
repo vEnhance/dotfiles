@@ -10,6 +10,11 @@ from pathlib import Path
 
 AGENDA_JSON = Path("~/.cache/agenda.json").expanduser()
 
+# which events py-scripts/psyren.py considers important, and which of those I've
+# acknowledged; either file missing just means fewer markers under [ 오늘 ]
+PSYREN_COLORS_TXT = Path.home() / "dotfiles" / "config" / "psyren" / "colors.txt"
+PSYREN_JSON = Path("~/.cache/psyren.json").expanduser()
+
 # how early an upcoming event starts showing up under [ 진행 중 ]
 LEAD = datetime.timedelta(minutes=15)
 
@@ -65,6 +70,32 @@ def bullet(data: dict[str, str]) -> str:
     return f"${{color {color}}}●" if color else "${color9}●"
 
 
+def load_psyren_colors() -> set[str]:
+    try:
+        lines = PSYREN_COLORS_TXT.read_text().splitlines()
+    except OSError:
+        return set()
+    return {line.split()[0].lower() for line in lines if line.strip()}
+
+
+def load_psyren_acks() -> set[tuple[str, str]]:
+    """(summary, "YYYY-MM-DDTHH:MM") of each acknowledged event."""
+    try:
+        with open(PSYREN_JSON) as f:
+            return {(entry["summary"], entry["start"]) for entry in json.load(f)}
+    except OSError, json.JSONDecodeError, KeyError, TypeError:
+        return set()
+
+
+def psyren_mark(data: dict[str, str]) -> str:
+    """[*] before acknowledged important events, [-] before unacknowledged ones."""
+    color = data.get("calendar_color", "").strip().lower()
+    if color not in psyren_colors:
+        return ""
+    key = (data["summary"].strip(), f"{data['start_date']}T{data['start_time']}")
+    return "[*] " if key in psyren_acks else "[-] "
+
+
 def progress(start: datetime.datetime, end: datetime.datetime) -> str:
     if now < start:
         return f"({int((start - now).total_seconds()) // 60}분 후 시작)"
@@ -91,6 +122,9 @@ active_lines: list[str] = []
 today_lines: list[str] = []
 future_lines: list[str] = []
 
+psyren_colors = load_psyren_colors()
+psyren_acks = load_psyren_acks()
+
 for data in load_events():
     summary = summary_of(data)
     start_date = datetime.date.fromisoformat(data["start_date"])
@@ -112,7 +146,9 @@ for data in load_events():
         if all_day:
             today_lines.append(f"지금!  {summary}")
         else:
-            today_lines.append(f"{start_time}  {summary}{countdown(start)}")
+            today_lines.append(
+                f"{start_time}  {psyren_mark(data)}{summary}{countdown(start)}"
+            )
     elif all_day:
         future_lines.append(f"{start_date.strftime('%a%_d')}    {summary}")
     else:
