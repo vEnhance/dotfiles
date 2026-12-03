@@ -25,7 +25,6 @@ link_dot_path jupyter/jupyter_notebook_config.py
 link_dot_path vit
 
 link_hidden_path config/bat
-link_hidden_path config/biome
 link_hidden_path config/borse
 link_hidden_path config/dijo
 link_hidden_path config/dunst
