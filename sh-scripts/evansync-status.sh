@@ -21,6 +21,7 @@ CONKY_GREEN='${color7}'
 CONKY_YELLOW='${color e5c07b}'
 CONKY_RED='${color ff5555}'
 CONKY_GRAY='${color0}'
+CONKY_BBB='${color bbbbbb}'
 
 conky=0
 if [[ ${1:-} == --conky ]]; then
@@ -46,7 +47,7 @@ fmt_age() {
 
 if [[ ! -e $STATUS_DIR/last-run ]]; then
   if ((conky)); then
-    echo "Sync: ${CONKY_RED}never run"
+    echo "${CONKY_BBB}Sync: never run"
   else
     echo -e "${BOLD_RED}evansync has never run${RESET}"
   fi
@@ -65,14 +66,14 @@ fi
 notes=()
 [[ -e $STATUS_DIR/offline ]] && notes+=(offline)
 [[ -e $STATUS_DIR/pass-locked ]] && notes+=("pass locked")
-if ((!conky)); then
+if ((! conky)); then
   echo -e "Last run: ${run_color}$(fmt_age "$run_age") ago${RESET}${notes[*]:+ (${notes[*]})}"
 fi
 
 # The conky line has to fit in 360px on the laptops, so it's terse:
 # each step is a sign plus its first letter.
 # (Whether pass is unlocked is left to the GPG line above it in conky.)
-line="Sync: ${run_color_conky}$(fmt_age "$run_age")"
+line="${CONKY_BBB}Sync: ${run_color_conky}$(fmt_age "$run_age")"
 [[ -e $STATUS_DIR/offline ]] && line+=" ${CONKY_GRAY}offline"
 
 any_failed=0
