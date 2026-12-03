@@ -166,7 +166,7 @@ try:
         print(pair_declarations[:400] + "...\n" + figures_output_code[:600] + "...\n")
         response = input("Replace clipboard contents? [y/n] ")
         if response.strip().lower() == "y":
-            pyperclip.copy(output)  # pyright: ignore
+            pyperclip.copy(output)
     else:
         print(output)
 

@@ -128,11 +128,11 @@ zathura-pdf-mupdf
 codespell
 eslint
 prettier
-pyright
 ruff
 rumdl
 shellcheck
 shfmt
+ty
 vale
 vint
 
