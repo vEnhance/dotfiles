@@ -104,6 +104,7 @@ isync                  # mbsync
 libsecret              # secret-tool, git credential helper
 neomutt
 pass
+sqlite                 # sqlite3: task-sync.sh
 syncthing
 syncthing-gtk          # startup.sh (chaotic-aur)
 task                   # taskwarrior: conky, tw-rofi.sh, py3status, evansync.sh
