@@ -11,7 +11,7 @@ from pathlib import Path
 AGENDA_JSON = Path("~/.cache/agenda.json").expanduser()
 
 # which events py-scripts/psyren.py considers important, and which of those I've
-# acknowledged; either file missing just means fewer markers under [ 오늘 ]
+# acknowledged; either file missing just means fewer [-]/[*] markers
 PSYREN_COLORS_TXT = Path.home() / "dotfiles" / "config" / "psyren" / "colors.txt"
 PSYREN_JSON = Path("~/.cache/psyren.json").expanduser()
 
@@ -139,7 +139,7 @@ for data in load_events():
                 f"{bullet(data)} ${{color9}}{start_time} - {data['end_time']}"
                 f" {progress(start, end)}".rstrip()
             )
-            active_lines.append(f"${{color9}}   {summary}")
+            active_lines.append(f"${{color9}}   {psyren_mark(data)}{summary}")
             continue  # no need to repeat it under [ 오늘 ] as well
 
     if start_date == today:
