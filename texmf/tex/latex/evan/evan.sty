@@ -380,6 +380,8 @@
   \ifevanboxthm
     \usepackage{tcolorbox}
     \tcbuselibrary{skins,breakable,hooks}
+    % Break line after a pending run-in heading (\paragraph, etc.)
+    \AddToHook{env/tcolorbox/before}{\if@noskipsec\leavevmode\par\fi}
     % Text right after \end{theorem} should continue the same paragraph
     \AddToHook{env/tcolorbox/after}{\@doendpe}
 
