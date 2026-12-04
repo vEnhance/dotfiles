@@ -33,8 +33,15 @@ for ext in "${SCRIPT_EXTENSIONS[@]}"; do
   git clone --quiet "https://github.com/$ext" "$target"
 done
 
+# gh needs auth to look up releases, so skip (rather than hang) without it.
+# BatchMode makes ssh fail instead of waiting on a locked key.
+if ! timeout 10 gh auth status >/dev/null 2>&1; then
+  warn "gh not authenticated, skipping: ${BINARY_EXTENSIONS[*]}"
+  exit 0
+fi
 for ext in "${BINARY_EXTENSIONS[@]}"; do
   [[ -e "$ext_dir/${ext#*/}" ]] && continue
   echo -e "${BOLD_GRN}INSTALL:${RESET} gh extension $ext"
-  gh extension install "$ext"
+  GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="ssh -o BatchMode=yes" \
+    gh extension install "$ext" || warn "failed to install $ext"
 done
