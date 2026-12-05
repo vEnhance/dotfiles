@@ -26,6 +26,7 @@ link_dot_path vit
 
 link_hidden_path config/bat
 link_hidden_path config/borse
+link_hidden_path config/containers
 link_hidden_path config/dijo
 link_hidden_path config/dunst
 link_hidden_path config/feh
