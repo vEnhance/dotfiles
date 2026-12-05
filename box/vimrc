@@ -8,4 +8,7 @@ set linebreak breakindent
 set ignorecase smartcase
 set signcolumn=yes
 set updatetime=100
+if $COLORTERM =~# 'truecolor\|24bit'
+  set termguicolors
+endif
 colorscheme retrobox
