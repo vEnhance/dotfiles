@@ -13,5 +13,7 @@ workspace 11 output DP-2
 
 workspace 4 gaps right 400
 workspace 5 gaps right 400
+workspace 6 gaps right 400
+workspace 7 gaps right 400
 
 for_window [class="[Zz]athura" title="junk-for-otis"] move container to workspace number 4; workspace number 4
