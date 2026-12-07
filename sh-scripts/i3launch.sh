@@ -81,7 +81,7 @@ miqin)
   bigterm 29 python3 ~/Sync/Projects/miqin/miqin.py
   ;;
 orch)
-  term --title=OTIS-ARCH ~/dotfiles/py-scripts/orch.py
+  term --title=OTIS-ARCH ~/dotfiles/bin/orch
   ;;
 otis)
   need gvim
@@ -97,7 +97,7 @@ password)
   xsel --secondary --delete
   ;;
 pyjo)
-  bigterm 29 ~/dotfiles/py-scripts/pyjo.py
+  bigterm 29 ~/dotfiles/bin/pyjo
   ;;
 spotify)
   need spotify_player

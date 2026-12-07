@@ -1,4 +1,4 @@
-# Completions for the `chaotic` alias (py-scripts/chaotic.py).
+# Completions for `chaotic` (bin/chaotic).
 #
 # chaotic-aur is registered with `Usage = Sync Search`, so pacman's own
 # completions never offer its packages to -S. These fill that gap.

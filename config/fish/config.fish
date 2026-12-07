@@ -74,23 +74,13 @@ abbr -a mv --position command 'mv -i'
 # }}}
 
 # Aliases {{{
-alias chaotic='~/dotfiles/py-scripts/chaotic.py'
-alias hs='~/dotfiles/py-scripts/solvertools-search.py'
 alias mango='~/dotfiles/py-scripts/mango.py'
 alias md='/usr/bin/python3 ~/dotfiles/py-scripts/sane_markdown.py'
-alias odus='~/dotfiles/py-scripts/odus.py'
-alias orch='~/dotfiles/py-scripts/orch.py'
 alias oscar='/usr/bin/python3 ~/dotfiles/py-scripts/oscar/'
-alias pyjo='~/dotfiles/py-scripts/pyjo.py'
-alias soot='~/dotfiles/py-scripts/soot.py'
 alias sparky='/usr/bin/python3 ~/Sync/Projects/sparky/'
 alias stomp='~/dotfiles/py-scripts/stomp/stomp.py'
 alias toddle='/usr/bin/python3 ~/dotfiles/py-scripts/toddle/'
-alias viag='~/dotfiles/py-scripts/viag.py'
 alias uclean='~/dotfiles/py-scripts/uclean.py'
-alias uv-nudge='~/dotfiles/py-scripts/uv-nudge.py'
-alias wah='~/dotfiles/py-scripts/wah.py'
-alias yao='~/dotfiles/py-scripts/yao.py'
 
 alias box='~/dotfiles/box/box.sh'
 alias fixtrailspace='sed -i "s/[ \t]*\$//"'

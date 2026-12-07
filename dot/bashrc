@@ -40,7 +40,7 @@ case ":$PYTHONPATH:" in
   *":$HOME/dotfiles/py-scripts:"*) ;;
   *) export PYTHONPATH="${PYTHONPATH:+$PYTHONPATH:}$HOME/dotfiles/py-scripts" ;;
 esac
-export PATH=$HOME/.local/bin:$PATH
+export PATH=$HOME/.local/bin:$PATH:$HOME/dotfiles/bin
 
 # Uses the locate utility to find a certain file
 function hunt() {

@@ -15,7 +15,12 @@ Anything else (``==``, ``<``, ``<=``, ``!=``, ``===``, URLs, markers) is left
 untouched.  Formatting of pyproject.toml is preserved, since only the quoted
 requirement strings are substituted.
 
-Run the doctests with ``python -m doctest -v uv-nudge.py``.
+Run the doctests with (the file has no .py suffix, so ``-m doctest`` won't do):
+
+    python3 -c 'import doctest, importlib.machinery as m, importlib.util as u
+    l = m.SourceFileLoader("uv_nudge", "bin/uv-nudge")
+    mod = u.module_from_spec(u.spec_from_loader(l.name, l)); l.exec_module(mod)
+    doctest.testmod(mod, verbose=True)'
 """
 
 import argparse
