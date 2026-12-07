@@ -16,6 +16,7 @@ aliases:
   todo: issue create -a @me --title
   mine: issue list -a @me
   e: issue edit
+  link: browse -n
   label: issue edit --add-label
   claim: issue edit --add-assignee @me
   rmlabel: issue edit --remove-label
