@@ -74,7 +74,6 @@ abbr -a mv --position command 'mv -i'
 # }}}
 
 # Aliases {{{
-alias mango='~/dotfiles/py-scripts/mango.py'
 alias oscar='/usr/bin/python3 ~/dotfiles/py-scripts/oscar/'
 alias sparky='/usr/bin/python3 ~/Sync/Projects/sparky/'
 alias stomp='~/dotfiles/py-scripts/stomp/stomp.py'

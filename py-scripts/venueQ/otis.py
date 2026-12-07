@@ -596,7 +596,7 @@ class Suggestion(VenueQNode):
             print(self.solution, file=f)
         subprocess.run(
             args=[
-                Path("~/dotfiles/py-scripts/mango.py").expanduser(),
+                Path("~/dotfiles/bin/mango").expanduser(),
                 tmp_path,
             ],
             check=False,

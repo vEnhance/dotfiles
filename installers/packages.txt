@@ -141,7 +141,6 @@ vint
 ## Python modules for scripts run with /usr/bin/python3
 python
 python-dateutil        # conky/prettycal.py
-python-gobject         # py-scripts/dictate.py
 python-jinja           # py-scripts/toddle
 python-mdit_py_plugins # py-scripts/mathmark.py
 python-packaging       # bin/uv-nudge
@@ -152,7 +151,6 @@ python-requests
 python-tasklib         # dot/task/hooks
 python-websockets      # py-scripts/obs-frame-watch.py
 python-yaml
-tk                     # tkinter in py-scripts/dictate.py
 
 ## Optional but in mainline
 languagetool?          # ALE linter, fish j-langtool
@@ -169,7 +167,6 @@ tsqx                   # (AUR)
 gcalendar              # (AUR) sh-scripts/get-cal.sh
 
 ## Optional AUR dependencies
-hyprwhspr?             # (AUR)
 solvertools-git?       # bin/hs (AUR)
 dropbox?               # startup.sh, py3status (chaotic-aur)
 dropbox-cli?           # (AUR)
