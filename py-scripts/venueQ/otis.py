@@ -20,7 +20,7 @@ from lastlint import fix_text
 from venueQ import Data, VenueQNode, VenueQRoot, logger
 
 sys.path.append(str(Path("~/dotfiles/py-scripts").expanduser()))
-from sane_markdown import markdown
+from mathmark import to_html
 from uclean import clean_url
 
 
@@ -106,7 +106,7 @@ def send_email(
     if include_email_settings_link:
         plain_msg += "\n" * 2
         plain_msg += "To update your email settings for OTIS, go to [OTIS Settings](https://otis.evanchen.cc/core/prefs/)."
-    html_msg = markdown(plain_msg)
+    html_msg = to_html(plain_msg)
     mail.attach(MIMEText(plain_msg, "plain"))
     mail.attach(MIMEText(html_msg, "html"))
 

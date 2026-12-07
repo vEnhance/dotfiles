@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.append(str(Path("~/dotfiles/py-scripts").expanduser()))
-from sane_markdown import markdown
+from mathmark import to_html
 
 signature_lines = 0
 signature_found = False
@@ -34,7 +34,7 @@ for line in sys.stdin:
         # rstrip only: leading indentation is what makes nested lists work
         content += line.rstrip() + "\n"
 
-output_html = markdown(content)
+output_html = to_html(content)
 
 output_path = Path("/tmp/neomutt-alternative.html")
 if output_path.exists():
