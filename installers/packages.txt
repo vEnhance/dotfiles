@@ -64,6 +64,7 @@ wireplumber            # wpctl in chvol.sh, lock.sh, conky
 archey3                # fish_greeting (AUR)
 bat                    # fzf.fish preview, fish lt
 bc                     # fish bcsum
+comrak                 # bin/gfm
 direnv
 expac                  # py-scripts/chaotic.py
 fd                     # fzf.fish
@@ -73,7 +74,7 @@ fzf                    # fzf.fish, grab-password-from-vault.sh
 ghostscript            # shrinkpdf.sh
 git
 git-delta              # git pager, fish diff alias, stomp.py, chaotic.py
-github-cli             # installers/install-gh-ext.sh, fish gist
+github-cli             # fish gist
 ipython                # fish py alias
 jq
 pacman-contrib         # paclist in pacsnap.sh
