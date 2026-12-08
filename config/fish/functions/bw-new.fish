@@ -4,11 +4,11 @@ function bw-new
         bw-unlock
     end
 
-    set password0 (~/dotfiles/py-scripts/gen-password.py)
-    set password1 (~/dotfiles/py-scripts/gen-password.py)
-    set password2 (~/dotfiles/py-scripts/gen-password.py)
-    set password3 (~/dotfiles/py-scripts/gen-password.py)
-    set password4 (~/dotfiles/py-scripts/gen-password.py)
+    set password0 (~/dotfiles/bin/gen-password)
+    set password1 (~/dotfiles/bin/gen-password)
+    set password2 (~/dotfiles/bin/gen-password)
+    set password3 (~/dotfiles/bin/gen-password)
+    set password4 (~/dotfiles/bin/gen-password)
     echo "0. $password0"
     echo "1. $password1"
     echo "2. $password2"
