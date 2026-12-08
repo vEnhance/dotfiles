@@ -1,7 +1,22 @@
 # Repo-local overrides layered on top of the global config in config/ruff/.
 extend = "config/ruff/ruff.toml"
-# Extensionless Python commands in bin/ (the rest of bin/ is shell).
-extend-include = ["bin/chaotic", "bin/gen-password", "bin/gfm", "bin/hs", "bin/mango", "bin/odus", "bin/orch", "bin/pyjo", "bin/soot", "bin/uv-nudge", "bin/viag", "bin/wah", "bin/yao"]
+
+# Python scripts in bin/
+extend-include = [
+  "bin/chaotic",
+  "bin/gen-password",
+  "bin/gfm",
+  "bin/hs",
+  "bin/mango",
+  "bin/odus",
+  "bin/orch",
+  "bin/pyjo",
+  "bin/soot",
+  "bin/uv-nudge",
+  "bin/viag",
+  "bin/wah",
+  "bin/yao",
+]
 
 [lint]
 ignore = [
